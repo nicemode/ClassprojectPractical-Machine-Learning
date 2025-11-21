@@ -1,0 +1,50 @@
+m(list=ls())                # free up memory for download of the data sets
+knitr::opts_chunk$set(echo = TRUE)
+
+
+set.seed(1967) 
+library(knitr)
+library(lattice)
+library(ggplot2)
+#install.packages("caret", dependencies = TRUE)
+library(caret)
+
+library(rpart)
+
+library(rpart.plot)
+
+install.packages("corrplot")
+library(corrplot)
+
+library(RColorBrewer)
+library(rattle)
+
+library(randomForest)
+
+library(data.table)
+library(corrplot)
+
+install.packages("plotly")
+library(plotly)
+
+library(gbm)
+
+
+#command to read trainig and test set
+data_train <- read.csv("~/Desktop/School/JHU/Practical machine learning/pml-trainingproject.csv")
+data_quiz <- read.csv("~/Desktop/School/JHU/Practical machine learning/pml-testingproject.csv")
+dim(data_train)
+
+dim(data_quiz)
+
+in_train  <- createDataPartition(data_train$classe, p=0.70, list=FALSE)
+train_set <- data_train[ in_train, ]
+test_set  <- data_train[-in_train, ]
+dim(train_set)
+
+dim(test_set)
+
+nzv_var <- nearZeroVar(train_set)
+train_set <- train_set[ , -nzv_var]
+test_set  <- test_set [ , -nzv_var]
+dim(train_set)
